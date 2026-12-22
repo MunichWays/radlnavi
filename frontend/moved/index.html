@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="refresh" content="10; url=https://radlnavi.munichways.de/" />
+  <link rel="canonical" href="https://radlnavi.munichways.de/" />
+  <link rel="icon" href="/favicon.svg" />
+  <meta name="theme-color" content="#00BCF2" />
+  <meta name="description" content="RadlNavi ist umgezogen: radlnavi.munichways.de" />
+  <title>RadlNavi ist umgezogen: radlnavi.munichways.de</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #00BCF2; color: #10303c;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    main {
+      background: #fff; border-radius: 16px; max-width: 640px; width: 100%;
+      padding: 40px 32px; text-align: center; box-shadow: 0 8px 32px rgba(0, 0, 0, .18);
+    }
+    .logo { width: 220px; max-width: 70%; height: auto; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 24px 0 12px; line-height: 1.15; }
+    p { font-size: 1.15rem; line-height: 1.5; margin: 12px 0; }
+    .go {
+      display: inline-block; margin: 20px 0 8px; padding: 18px 28px; border-radius: 12px;
+      background: #0a7ea4; color: #fff; text-decoration: none;
+      font-size: clamp(1.3rem, 4.5vw, 1.9rem); font-weight: 700; word-break: break-word;
+    }
+    .go:hover, .go:focus { background: #075f7c; }
+    .hint { color: #4a6470; font-size: 1rem; }
+    .en { color: #4a6470; font-size: .95rem; margin-top: 28px; }
+    a.plain { color: #0a7ea4; }
+    @media (max-width: 480px) {
+      body { padding: 12px; }
+      main { padding: 28px 16px; }
+      .go { font-size: 1.05rem; padding: 14px 16px; white-space: nowrap; }
+      p { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="/logo.svg" alt="RadlNavi" />
+    <h1>RadlNavi ist umgezogen</h1>
+    <p>Den Routenplaner mit Radkarte findest du jetzt hier:</p>
+    <a class="go" href="https://radlnavi.munichways.de/">radlnavi.munichways.de</a>
+    <p class="hint" id="countdown">Du wirst in 10 Sekunden automatisch weitergeleitet.</p>
+    <p class="hint">Bitte aktualisiere deine Lesezeichen.</p>
+    <p class="hint">RadlNavi wird von der ehrenamtlichen Initiative
+      <a class="plain" href="https://www.munichways.de/">MunichWays</a> weiterentwickelt.</p>
+    <p class="en" lang="en">RadlNavi has moved to
+      <a class="plain" href="https://radlnavi.munichways.de/">radlnavi.munichways.de</a>.
+      You will be redirected in 10 seconds.</p>
+  </main>
+  <script>
+    (function () {
+      var left = 10, el = document.getElementById('countdown');
+      var timer = setInterval(function () {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(timer);
+          el.textContent = 'Weiterleitung …';
+          window.location.replace('https://radlnavi.munichways.de/');
+        } else {
+          el.textContent = 'Du wirst in ' + left + (left === 1 ? ' Sekunde' : ' Sekunden') + ' automatisch weitergeleitet.';
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
